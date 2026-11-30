@@ -43,3 +43,6 @@ profiling 1.0.18 exact published-vcs=8271551172eb6fa4cba47369aedd93790c623df9 ht
 reactive_graph 0.2.16 exact published-vcs=fa7f7bd30bf3b835c00bf4878339d8672a94490a https://raw.githubusercontent.com/leptos-rs/leptos/fa7f7bd30bf3b835c00bf4878339d8672a94490a/LICENSE
 leptos 0.8.23 exact published-vcs=8298e2bce93183cb698adfd42fba06848817b80e https://raw.githubusercontent.com/leptos-rs/leptos/8298e2bce93183cb698adfd42fba06848817b80e/LICENSE
 leptos_macro 0.8.20 exact published-vcs=8298e2bce93183cb698adfd42fba06848817b80e https://raw.githubusercontent.com/leptos-rs/leptos/8298e2bce93183cb698adfd42fba06848817b80e/LICENSE
+objc2-core-foundation 0.3.2 exact published-vcs=7b1abfd750a2cacaea71d6a56ecfb83cb7de560b https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md
+objc2-system-configuration 0.3.2 exact published-vcs=7b1abfd750a2cacaea71d6a56ecfb83cb7de560b https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md
+objc2-core-foundation / objc2-system-configuration 0.3.2 upstream LICENSE.md offers MIT OR Zlib OR Apache-2.0; standard MIT permission terms reproduced (https://spdx.org/licenses/MIT.html); no copyright holder inferred.
