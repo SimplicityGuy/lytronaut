@@ -202,16 +202,19 @@ recovery behavior, and a portable bundle restores into either. Original files
 are on the filesystem in both cases. Database credentials are deployment
 configuration only: there are no application accounts or logins.
 
-The supported PostgreSQL release is **18.6**, the latest stable release on the
+The supported PostgreSQL majors are **18 and 19**. The bundled service and the
+strict default PostgreSQL parity suite use **19.0**, the current stable release on the
 [official versioning page](https://www.postgresql.org/support/versioning/)
-(verified 2026-10-13; PostgreSQL 19 is still in beta). The bundled service and all
-tests use the official image pinned by release and immutable multi-architecture
-index digest
-`postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873`,
+(verified 2026-11-30). The official image is pinned by release and immutable
+multi-architecture index digest
+`postgres:19.0-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f`,
 which includes linux/amd64 and linux/arm64. An external server must run
-PostgreSQL 18: at startup the application reads `server_version_num` and refuses
-any other major release with the fixed message "unsupported PostgreSQL server
-version; Lytronaut requires PostgreSQL 18", before migrating anything.
+PostgreSQL 18 or 19; use the current minor release within your chosen major.
+At startup the application reads the canonical numeric `server_version_num`
+and refuses malformed values and any other major release with the fixed message
+"unsupported PostgreSQL server version; Lytronaut requires PostgreSQL 18 or 19",
+before migrating anything. The dated PostgreSQL 18.6 validation evidence remains
+in [design 006](../design/006-database-boundary.md).
 
 ### Database password secret
 
@@ -277,7 +280,7 @@ SIGINT (fast shutdown) and has 60 seconds; the application has 30 seconds.
 
 ### External PostgreSQL server
 
-Prepare a PostgreSQL 18 database once as an administrator, using a generated
+Prepare a PostgreSQL 18 or 19 database once as an administrator, using a generated
 password (psql prompts for it, so it is not in shell history):
 
 ```sql
@@ -389,9 +392,9 @@ docker compose -f compose.yaml -f compose.postgres.yaml up -d --no-build
 For an external server, dump the same `--schema='lytronaut*'` with your
 administrator connection; because only the application's schemas are dumped,
 objects that administrators or other tools own in `public` (or elsewhere) neither
-enter the dump nor block the restore, so the procedure works on any PostgreSQL 18
-server. Prepare an empty
-database with the role and grants from [External PostgreSQL server](#external-postgresql-server)
+enter the dump nor block the restore, so the procedure works on PostgreSQL 18 or 19.
+Prepare an empty database with the role and grants from
+[External PostgreSQL server](#external-postgresql-server)
 but without creating the schema, run the same `pg_restore ... --role=lytronaut`
 into it, and point `LYTRONAUT_DATABASE_URL` at that database. `just
 deployment-test` runs both procedures literally and browses the recovered catalog.
@@ -399,14 +402,14 @@ deployment-test` runs both procedures literally and browses the recovered catalo
 A stopped-service copy of `LYTRONAUT_POSTGRES_DIR` is also consistent; never copy
 it while PostgreSQL runs.
 
-Minor PostgreSQL releases (18.x) keep the on-disk format: update the pinned
-release and digest after verifying them from the official sources, then
+Minor PostgreSQL releases within 18.x or within 19.x keep the on-disk format:
+update the pinned release and digest after verifying them from the official sources, then
 `docker compose ... up -d --no-build`. A new major release cannot open an older
-cluster directory, and the application refuses a server other than PostgreSQL 18
-until a release supports it. Upgrade by creating a new deployment with an empty
-PostgreSQL location and restoring a portable bundle or a
-`pg_dump` into it;
-keep the old location until the new deployment is verified. Application upgrades
+cluster directory. The application supports only majors 18 and 19; PostgreSQL 20
+and later remain refused until explicitly validated. Upgrade from 18 to 19 by
+creating a new deployment with an empty PostgreSQL location and restoring a
+portable bundle or a `pg_dump` into it; keep the old location until the new
+deployment is verified. Application upgrades
 migrate the catalog schema additively on startup on either backend.
 
 ### Application upgrades and rollback

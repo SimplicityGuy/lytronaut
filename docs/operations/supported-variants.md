@@ -31,7 +31,7 @@ image publication remain disabled; images are built locally.
 |---|---|---|
 | Linux amd64 and arm64 containers (CPU only) | Supported | Native GitHub runners build the image and pass startup, import, browse, export, backup and restore with SQLite, bundled PostgreSQL and external PostgreSQL ([operation](linux.md), [deployment validation](linux.md#deployment-validation)) |
 | Native service on macOS for development | Development only | `just serve`, `just demo`, tests and coverage run there |
-| Catalog backends | SQLite (default), PostgreSQL 18 | Strict PostgreSQL parity suite in CI against the pinned release ([design 006](../design/006-database-boundary.md)) |
+| Catalog backends | SQLite (default), PostgreSQL 18 and 19 | Strict PostgreSQL parity suite in CI against pinned 19.0; the 18.6 source-checkpoint evidence remains recorded in [design 006](../design/006-database-boundary.md) |
 | Access control | Deployment level | No application accounts or login; protect access at your HTTPS proxy ([ADR 002](../design/002-deployment-access.md)) |
 | Server GPU / hardware codec | Not required | The service never uses one |
 

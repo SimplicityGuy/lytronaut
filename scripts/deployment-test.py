@@ -47,6 +47,7 @@ if storage == "bind" and platform.system() != "Linux":
     raise SystemExit("bind storage proof requires a Linux host; use `volume` inside a VM engine")
 PREFIX = os.environ.get("LYTRONAUT_TEST_PREFIX", "lytronaut-deploy") + f"-{os.getpid()}-{secrets.token_hex(3)}"
 PG_IMAGE, PG_VERSION_NUM = pinned_image()
+PG_DATA_DIR = f"/var/lib/postgresql/{PG_VERSION_NUM // 10000}/docker"
 report = {"image": image, "architecture": architecture, "storage": storage, "prefix": PREFIX,
           "postgresImage": PG_IMAGE, "checks": []}
 SENSITIVE = []  # every generated password; must never appear in any captured output
@@ -401,7 +402,7 @@ def main():
                       "has_schema_privilege('lytronaut','public','CREATE') FROM pg_roles WHERE rolname='lytronaut'").strip()
         assert role == "f|f", role
         assert postgres.inspect("postgres")["Config"]["User"] == "70:70"
-        assert permissions(postgres, "postgres", ["/var/lib/postgresql/18/docker"]) == [f"{PG_UID}:{PG_UID}:700"]
+        assert permissions(postgres, "postgres", [PG_DATA_DIR]) == [f"{PG_UID}:{PG_UID}:700"]
         client = postgres.client().ready()
         client.import_library()
         ACTIVE[postgres.name] = client.snapshot()
@@ -429,7 +430,7 @@ def main():
         restart_count = postgres.inspect("postgres")["RestartCount"]
         application_started = json.loads(docker("inspect", application))[0]["State"]["StartedAt"]
         # The exec may itself be cut off when the container's main process exits.
-        docker("exec", database, "pg_ctl", "stop", "-m", "immediate", "-D", "/var/lib/postgresql/18/docker",
+        docker("exec", database, "pg_ctl", "stop", "-m", "immediate", "-D", PG_DATA_DIR,
                check=False)
         deadline = time.monotonic() + 180
         while time.monotonic() < deadline:
