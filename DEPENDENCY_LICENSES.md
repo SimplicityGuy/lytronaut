@@ -147,6 +147,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | libc | 0.2.191 | MIT OR Apache-2.0 |
 | libloading | 0.8.9 | ISC |
 | libm | 0.2.16 | MIT |
+| libredox | 0.1.25 | MIT |
 | libsqlite3-sys | 0.37.0 | MIT |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | litemap | 0.8.3 | Unicode-3.0 |
@@ -168,6 +169,8 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | naga-types | 30.0.1 | MIT OR Apache-2.0 |
 | next_tuple | 0.1.0 | MIT |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
+| objc2-core-foundation | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
+| objc2-system-configuration | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | oco_ref | 0.2.1 | MIT |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
 | or_poisoned | 0.1.0 | MIT |
@@ -241,13 +244,13 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | smallvec | 1.16.3 | MIT OR Apache-2.0 |
 | socket2 | 0.6.5 | MIT OR Apache-2.0 |
 | spin | 0.9.9 | MIT |
-| sqlx | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-core | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-macros | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-macros-core | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-mysql | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-postgres | 0.9.0 | MIT OR Apache-2.0 |
-| sqlx-sqlite | 0.9.0 | MIT OR Apache-2.0 |
+| sqlx | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-core | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-macros | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-macros-core | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-mysql | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-postgres | 0.9.1 | MIT OR Apache-2.0 |
+| sqlx-sqlite | 0.9.1 | MIT OR Apache-2.0 |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 |
 | static_assertions | 1.1.0 | MIT OR Apache-2.0 |
 | stringprep | 0.1.5 | MIT/Apache-2.0 |
