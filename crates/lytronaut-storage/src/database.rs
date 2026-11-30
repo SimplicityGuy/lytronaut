@@ -162,7 +162,7 @@ pub enum DatabaseError {
     Configuration,
     Connection,
     Migration,
-    /// The PostgreSQL server is not a supported release (PostgreSQL 18).
+    /// The PostgreSQL server is not a supported release (PostgreSQL 18 or 19).
     UnsupportedServer,
 }
 impl fmt::Display for DatabaseError {
@@ -171,17 +171,19 @@ impl fmt::Display for DatabaseError {
             Self::Configuration => "invalid application database configuration; use a PostgreSQL connection URL or omit LYTRONAUT_DATABASE_URL for SQLite",
             Self::Connection => "application database unavailable; check deployment connectivity, credentials and database permissions",
             Self::Migration => "application database migration failed; check permissions, schema compatibility and concurrent writers",
-            Self::UnsupportedServer => "unsupported PostgreSQL server version; Lytronaut requires PostgreSQL 18",
+            Self::UnsupportedServer => "unsupported PostgreSQL server version; Lytronaut requires PostgreSQL 18 or 19",
         })
     }
 }
 impl std::error::Error for DatabaseError {}
 
-/// Supported application PostgreSQL releases, by `server_version_num`: major 18.
+/// Supported application PostgreSQL releases, by canonical `server_version_num`: 18 and 19.
 pub fn supported_postgres_version(server_version_num: &str) -> bool {
-    server_version_num
-        .parse::<u32>()
-        .is_ok_and(|version| (180_000..190_000).contains(&version))
+    server_version_num.len() == 6
+        && server_version_num.bytes().all(|byte| byte.is_ascii_digit())
+        && server_version_num
+            .parse::<u32>()
+            .is_ok_and(|version| (180_000..200_000).contains(&version))
 }
 
 /// The startup decision for a connected server's reported `server_version_num`.
@@ -595,25 +597,45 @@ mod tests {
     }
 
     #[test]
-    fn only_postgres_18_servers_are_supported() {
-        for supported in ["180000", "180006", "189999"] {
+    fn only_postgres_18_and_19_servers_are_supported() {
+        for supported in [
+            "180000", "180006", "180007", "189999", "190000", "190001", "199999",
+        ] {
             assert!(supported_postgres_version(supported));
+            assert_eq!(require_supported_postgres(supported), Ok(()));
         }
-        for unsupported in ["170011", "190000", "90624", "", "18.6", "-180006"] {
+        for unsupported in [
+            "170011",
+            "179999",
+            "200000",
+            "209999",
+            "990000",
+            "90624",
+            "",
+            "18.6",
+            "19.0",
+            "19O000",
+            "19000 ",
+            "-180006",
+            "+180006",
+            "0180000",
+            " 190000",
+            "190000 ",
+            "190000\n",
+            "１９００００",
+            "4294967296",
+            "not-a-version",
+        ] {
             assert!(!supported_postgres_version(unsupported));
-        }
-        // The startup refusal path for servers reporting another release.
-        assert_eq!(require_supported_postgres("180006"), Ok(()));
-        for reported in ["170011", "190000", "not-a-version"] {
             assert_eq!(
-                require_supported_postgres(reported),
+                require_supported_postgres(unsupported),
                 Err(DatabaseError::UnsupportedServer)
             );
         }
         let message = DatabaseError::UnsupportedServer.to_string();
         assert_eq!(
             message,
-            "unsupported PostgreSQL server version; Lytronaut requires PostgreSQL 18"
+            "unsupported PostgreSQL server version; Lytronaut requires PostgreSQL 18 or 19"
         );
     }
 
