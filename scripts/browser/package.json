@@ -1,1 +1,1 @@
-{"name":"lytronaut-browser-tests","private":true,"license":"MIT","dependencies":{"pngjs":"7.0.0","puppeteer-core":"25.19.0"}}
+{"name":"lytronaut-browser-tests","private":true,"license":"MIT","dependencies":{"pngjs":"7.0.0","puppeteer-core":"26.0.0"}}
