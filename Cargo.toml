@@ -16,8 +16,8 @@ publish = false
 lytronaut-contracts = { path = "crates/lytronaut-contracts" }
 lytronaut-format = { path = "crates/lytronaut-format" }
 lytronaut-storage = { path = "crates/lytronaut-storage" }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "net", "signal"] }
 sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "postgres", "any", "tls-rustls-ring-webpki"] }
