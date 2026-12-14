@@ -13,7 +13,7 @@ services:
     # Existing/external PostgreSQL 18 servers remain supported; a major upgrade
     # requires a new empty data location and logical restore, not a tag reversal.
     # Multi-architecture OCI index digest (linux/amd64 and linux/arm64 included).
-    image: postgres:19.0-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
+    image: postgres:19.0-alpine@sha256:5ff02674c0b20dbb699e58729e56619dec69c9f3f691f303b629c0326f552c89
     user: "70:70"
     read_only: true
     environment:
