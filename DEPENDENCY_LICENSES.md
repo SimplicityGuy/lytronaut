@@ -25,8 +25,8 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | axum-core | 0.5.6 | MIT |
 | base16 | 0.2.1 | CC0-1.0 |
 | base64 | 0.22.1 | MIT OR Apache-2.0 |
-| bit-set | 0.10.0 | Apache-2.0 OR MIT |
-| bit-vec | 0.9.1 | Apache-2.0 OR MIT |
+| bit-set | 0.11.1 | Apache-2.0 OR MIT |
+| bit-vec | 0.10.2 | Apache-2.0 OR MIT |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 |
 | block-buffer | 0.10.4 | MIT OR Apache-2.0 |
 | block-buffer | 0.12.1 | MIT OR Apache-2.0 |
@@ -45,6 +45,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | codee | 0.3.5 | MIT OR Apache-2.0 |
 | codespan-reporting | 0.13.1 | Apache-2.0 |
 | collection_literals | 1.0.3 | MIT |
+| concurrent-queue | 2.5.0 | Apache-2.0 OR MIT |
 | config | 0.15.27 | MIT OR Apache-2.0 |
 | const-oid | 0.10.2 | Apache-2.0 OR MIT |
 | const-str | 1.1.0 | MIT |
@@ -99,7 +100,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | futures-util | 0.3.34 | MIT OR Apache-2.0 |
 | generic-array | 0.14.9 | MIT |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 |
-| getrandom | 0.4.3 | MIT OR Apache-2.0 |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 |
 | gloo-net | 0.6.0 | MIT OR Apache-2.0 |
 | gloo-utils | 0.2.0 | MIT OR Apache-2.0 |
 | guardian | 1.3.0 | MIT OR Apache-2.0 |
@@ -154,6 +155,8 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | litrs | 1.0.1 | MIT OR Apache-2.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.34 | MIT OR Apache-2.0 |
+| macro_rules_attribute | 0.2.3 | Apache-2.0 OR MIT OR Zlib |
+| macro_rules_attribute-proc_macro | 0.2.3 | Apache-2.0 OR MIT OR Zlib |
 | manyhow | 0.14.1 | MIT OR Apache-2.0 |
 | manyhow-macros | 0.14.1 | MIT OR Apache-2.0 |
 | matchit | 0.8.4 | MIT AND BSD-3-Clause |
@@ -165,8 +168,8 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 |
 | mio | 1.2.4 | MIT |
 | moxcms | 0.8.1 | BSD-3-Clause OR Apache-2.0 |
-| naga | 30.0.1 | MIT OR Apache-2.0 |
-| naga-types | 30.0.1 | MIT OR Apache-2.0 |
+| naga | 31.0.1 | MIT OR Apache-2.0 |
+| naga-types | 31.0.1 | MIT OR Apache-2.0 |
 | next_tuple | 0.1.0 | MIT |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
 | objc2-core-foundation | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
@@ -178,6 +181,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
 | paste | 1.0.15 | MIT OR Apache-2.0 |
+| pastey | 0.2.3 | MIT OR Apache-2.0 |
 | pathdiff | 0.2.3 | MIT/Apache-2.0 |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | pin-project | 1.1.13 | Apache-2.0 OR MIT |
@@ -197,7 +201,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | quote | 1.0.47 | MIT OR Apache-2.0 |
 | quote-use | 0.9.0 | MIT |
 | quote-use-macros | 0.9.0 | MIT |
-| r-efi | 6.0.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
+| r-efi | 7.2.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
 | rand | 0.10.3 | MIT OR Apache-2.0 |
 | rand_core | 0.10.1 | MIT OR Apache-2.0 |
 | raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib |
@@ -223,10 +227,10 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
 | semver | 1.0.28 | MIT OR Apache-2.0 |
 | send_wrapper | 0.6.0 | MIT/Apache-2.0 |
-| serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | serde_path_to_error | 0.1.20 | MIT OR Apache-2.0 |
 | serde_qs | 0.15.0 | MIT/Apache-2.0 |
 | serde_spanned | 1.1.2 | MIT OR Apache-2.0 |
@@ -309,12 +313,14 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | wasm_split_macros | 0.2.2 | MIT OR Apache-2.0 |
 | web-sys | 0.3.106 | MIT OR Apache-2.0 |
 | webpki-roots | 1.0.10 | CDLA-Permissive-2.0 |
-| wgpu | 30.0.2 | MIT OR Apache-2.0 |
-| wgpu-core | 30.0.1 | MIT OR Apache-2.0 |
-| wgpu-core-deps-windows-linux-android | 30.0.1 | MIT OR Apache-2.0 |
-| wgpu-hal | 30.0.1 | MIT OR Apache-2.0 |
-| wgpu-naga-bridge | 30.0.1 | MIT OR Apache-2.0 |
-| wgpu-types | 30.0.1 | MIT OR Apache-2.0 |
+| wgpu | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-core | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-core-deps-linux-android-bsd | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-core-deps-windows | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-hal | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-naga-bridge | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-sync | 31.0.1 | MIT OR Apache-2.0 |
+| wgpu-types | 31.0.1 | MIT OR Apache-2.0 |
 | whoami | 2.1.3 | Apache-2.0 OR BSL-1.0 OR MIT |
 | winapi | 0.3.9 | MIT/Apache-2.0 |
 | winapi-i686-pc-windows-gnu | 0.4.0 | MIT/Apache-2.0 |

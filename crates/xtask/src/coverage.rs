@@ -53,7 +53,7 @@ const GPU_EXEMPTIONS: &[GpuExemption] = &[
         path: "crates/lytronaut-client/src/gpu.rs",
         function: None,
         block: None,
-        source_sha256: "1f4ccbbbe28c4635f45f89541108d36d2d0123633ea11f9f4902aef58501119c",
+        source_sha256: "050fb5a9e552a907eabb50369eaf66c8bf134a00c3cfa2074a659d04dba0cf7c",
         reason: "WebGPU renderer: adapter/device acquisition, pipeline, texture upload, presentation and device-loss tracking",
     },
     GpuExemption {
@@ -109,7 +109,7 @@ const GPU_EXEMPTION_FILES: &[&str] = &[
 const GPU_WHOLE_FILE: &str = "crates/lytronaut-client/src/gpu.rs";
 /// Ceiling on exempt source lines. Growth of the exempt code beyond the approved
 /// baseline fails the gate until this reviewed constant is changed.
-const GPU_EXEMPT_SOURCE_LINE_CEILING: usize = 646;
+const GPU_EXEMPT_SOURCE_LINE_CEILING: usize = 647;
 
 /// Resolve the approved exemption list to line ranges, failing closed on any
 /// entry that is missing, ambiguous, not GPU-specific or outside the allowed files.
