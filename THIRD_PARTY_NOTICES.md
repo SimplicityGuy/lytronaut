@@ -13523,7 +13523,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-## form_urlencoded 1.2.2
+## form_urlencoded 1.2.3
 
 SPDX: MIT OR Apache-2.0
 Selected license: MIT
@@ -23763,7 +23763,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## libsqlite3-sys 0.37.0
+## libsqlite3-sys 0.39.0
 
 SPDX: MIT
 Selected license: MIT
@@ -50226,7 +50226,7 @@ Selected license: ISC
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## url 2.5.8
+## url 2.5.9
 
 SPDX: MIT OR Apache-2.0
 Selected license: MIT
