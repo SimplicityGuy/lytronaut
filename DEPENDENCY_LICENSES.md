@@ -272,7 +272,7 @@ Tool executables installed by mise are not shipped with Lytronaut.
 | throw_error | 0.3.1 | MIT |
 | tinystr | 0.8.4 | Unicode-3.0 |
 | tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT |
-| tokio | 1.54.1 | MIT |
+| tokio | 1.54.2 | MIT |
 | tokio-macros | 2.7.2 | MIT |
 | tokio-stream | 0.1.19 | MIT |
 | toml | 1.1.8+spec-1.1.0 | MIT OR Apache-2.0 |
