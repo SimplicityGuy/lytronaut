@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build independently inside each target Linux architecture (amd64 may use emulation).
-FROM rust:1.100.1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85 AS build
+FROM rust:1.100.1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS build
 WORKDIR /src
 ENV CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2
 RUN rustup target add wasm32-unknown-unknown && cargo install --locked wasm-bindgen-cli --version 0.2.129
@@ -20,7 +20,7 @@ FROM build AS synthetic-fixture-build
 RUN cargo build --locked --release -p lytronaut-service --example synthetic_jpeg && mkdir /fixtures && target/release/examples/synthetic_jpeg /fixtures/synthetic.jpg
 FROM scratch AS synthetic-fixtures
 COPY --from=synthetic-fixture-build /fixtures /
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
 ARG SOURCE_REVISION=unknown
 LABEL org.opencontainers.image.source="https://github.com/SimplicityGuy/lytronaut" org.opencontainers.image.revision="${SOURCE_REVISION}"
 # No interpreter, media process, browser, GPU driver or compiler is installed at runtime.
